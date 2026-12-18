@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>單元三｜個人學習與未來發展規劃表</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts：思源黑體與復古漫畫感字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pop-yellow: #FFD60A;
+            --pop-red: #FF2A54;
+            --pop-blue: #00BBF9;
+            --pop-cream: #FFF8E7;
+            --pop-purple: #9B5DE5;
+            --ink-black: #18181B;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--pop-cream);
+            color: var(--ink-black);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 動態普普藝術半調波點背景 (Ben-Day Dots) */
+        .pop-dots-bg {
+            background-color: #FFF6DC;
+            background-image: 
+                radial-gradient(#FF2A54 2.2px, transparent 2.2px),
+                radial-gradient(#00BBF9 2.2px, #FFF6DC 2.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            animation: moveDots 18s linear infinite;
+        }
+
+        @keyframes moveDots {
+            0% { background-position: 0 0, 18px 18px; }
+            100% { background-position: 36px 36px, 54px 54px; }
+        }
+
+        /* 漫畫粗黑邊框與硬陰影 */
+        .comic-box {
+            border: 4px solid var(--ink-black);
+            box-shadow: 6px 6px 0px var(--ink-black);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .comic-box-sm {
+            border: 3px solid var(--ink-black);
+            box-shadow: 4px 4px 0px var(--ink-black);
+        }
+
+        /* 普普按鈕動態回饋（優化手機觸控點擊體驗） */
+        .pop-btn {
+            border: 3px solid var(--ink-black);
+            box-shadow: 4px 4px 0px var(--ink-black);
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .pop-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px var(--ink-black);
+        }
+        .pop-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--ink-black);
+        }
+
+        /* 動態漂浮漫畫貼紙 */
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-7px) rotate(-1deg); }
+        }
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1) rotate(8deg); }
+            50% { transform: scale(1.08) rotate(12deg); }
+        }
+        .sticker-float {
+            animation: floatSticker 3.2s ease-in-out infinite;
+        }
+        .sticker-pulse {
+            animation: pulseStar 2.6s ease-in-out infinite;
+        }
+
+        /* 復古輸入框樣式（確保手機輸入字體 >= 16px 避免 iOS 自動放大畫面） */
+        .retro-input {
+            border: 3px solid var(--ink-black);
+            background-color: #FFFFFF;
+            font-size: 16px;
+            transition: all 0.15s ease;
+        }
+        .retro-input:focus {
+            outline: none;
+            background-color: #FFFBEB;
+            box-shadow: 4px 4px 0px #00BBF9;
+        }
+
+        /* 復古條紋標頭 */
+        .retro-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #FFD60A,
+                #FFD60A 12px,
+                #FFC300 12px,
+                #FFC300 24px
+            );
+        }
+
+        /* 普普爆炸鋸齒標籤 */
+        .pop-burst {
+            clip-path: polygon(50% 0%, 63% 12%, 82% 5%, 83% 24%, 100% 30%, 90% 47%, 100% 65%, 82% 71%, 80% 90%, 62% 84%, 50% 100%, 38% 84%, 20% 90%, 18% 71%, 0% 65%, 10% 47%, 0% 30%, 17% 24%, 18% 5%, 37% 12%);
+        }
+
+        .font-comic-en {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+<body class="pop-dots-bg min-h-screen pb-16">
+
+    <!-- 頂部導覽列：切換學生填寫端 / 教師檢視後台 -->
+    <nav class="bg-[#18181B] text-white border-b-4 border-black sticky top-0 z-40 px-3 sm:px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="bg-[#FFD60A] text-black font-black px-2.5 py-1 rounded-md border-2 border-white text-xs sm:text-sm transform -rotate-2">
+                    UNIT 03
+                </span>
+                <span class="font-bold text-sm sm:text-base tracking-wide text-[#FFF8E7]">
+                    教科人新生學習與轉型
+                </span>
+            </div>
+
+            <!-- 視角切換按鈕組（獨立分頁切換） -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="tab-student" onclick="switchView('student')" class="pop-btn bg-[#00BBF9] text-black font-black px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 ring-4 ring-white">
+                    <i class="fa-solid fa-pencil"></i> 學生填寫規劃表
+                </button>
+                <button type="button" id="tab-teacher" onclick="requestTeacherAccess()" class="pop-btn bg-[#FFD60A] text-black font-black px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 relative">
+                    <i id="teacher-lock-icon" class="fa-solid fa-lock"></i> 教師後台狀態
+                    <span id="badge-count" class="bg-[#FF2A54] text-white text-xs font-black px-2 py-0.5 rounded-full border-2 border-black ml-0.5">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- 視角一：學生填寫端介面（手機 & 電腦自適應）   -->
+    <!-- ========================================== -->
+    <main id="view-student" class="max-w-4xl mx-auto px-3 sm:px-4 pt-6 sm:pt-8 space-y-6 sm:space-y-8 relative">
+
+        <!-- 動態普普裝飾 SVG（電腦版右上角爆炸貼紙） -->
+        <div class="hidden xl:flex fixed right-6 top-24 z-30 pointer-events-none sticker-pulse">
+            <div class="w-28 h-28 bg-[#FF2A54] pop-burst flex flex-col items-center justify-center text-white text-center p-2 shadow-xl">
+                <span class="font-comic-en text-xl leading-none text-[#FFD60A] drop-shadow">GO!</span>
+                <span class="font-black text-xs leading-tight mt-0.5">單元三<br>未來藍圖</span>
+            </div>
+        </div>
+
+        <!-- 標題與活動說明卡片 -->
+        <header class="comic-box bg-white rounded-2xl overflow-hidden relative">
+            <div class="retro-stripes border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-black text-[#FFD60A] font-black px-3 py-1 text-xs sm:text-sm rounded tracking-wider">
+                    單元三｜轉型後的學習和未來發展
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-8 bg-white relative">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-3 flex-1">
+                        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-black drop-shadow-[2px_2px_0px_#FFD60A]">
+                            個人學習與未來發展規劃表
+                        </h1>
+                        <div class="bg-[#E0F7FA] border-3 border-black rounded-xl p-3.5 text-sm sm:text-base font-bold leading-relaxed flex flex-col sm:flex-row items-start gap-2.5">
+                            <span class="bg-[#00BBF9] text-black font-black px-2.5 py-0.5 rounded border-2 border-black shrink-0 text-xs mt-0.5">活動目的</span>
+                            <p>結合<span class="text-[#FF2A54] underline decoration-wavy">個人興趣</span>、<span class="text-[#FF2A54] underline decoration-wavy">職涯方向</span>與<span class="text-[#FF2A54] underline decoration-wavy">學習資源</span>，建立可執行的學習規劃。</p>
+                        </div>
+                    </div>
+
+                    <!-- 復古動態漫畫插圖（火箭與目標藍圖） -->
+                    <div class="shrink-0 mx-auto md:mx-0 sticker-float">
+                        <svg width="115" height="100" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 漫畫指南針與星星軌跡 -->
+                            <circle cx="72" cy="62" r="42" fill="#18181B"/>
+                            <circle cx="66" cy="56" r="42" fill="#FFD60A" stroke="#18181B" stroke-width="4"/>
+                            <circle cx="66" cy="56" r="28" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+                            <!-- 指針 -->
+                            <polygon points="66,34 74,56 66,52 58,56" fill="#FF2A54" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                            <polygon points="66,78 74,56 66,60 58,56" fill="#00BBF9" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                            <circle cx="66" cy="56" r="4" fill="#18181B"/>
+                            <!-- 閃耀星星 -->
+                            <polygon points="116,14 119,22 127,24 119,27 116,35 113,27 105,24 113,22" fill="#FF2A54" stroke="#18181B" stroke-width="2"/>
+                            <polygon points="20,18 22,24 28,26 22,28 20,34 18,28 12,26 18,24" fill="#00BBF9" stroke="#18181B" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 學生基本資料填寫區 -->
+                <div class="mt-6 pt-5 border-t-4 border-dashed border-black grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="stu-name" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                            <span class="w-3 h-3 bg-[#FF2A54] border-2 border-black inline-block"></span>
+                            姓名 <span class="text-[#FF2A54]">*</span>
+                        </label>
+                        <input type="text" id="stu-name" placeholder="請輸入你的真實姓名" class="retro-input w-full px-4 py-3 rounded-xl font-bold">
+                    </div>
+                    <div>
+                        <label for="stu-id" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                            <span class="w-3 h-3 bg-[#00BBF9] border-2 border-black inline-block"></span>
+                            學號 <span class="text-[#FF2A54]">*</span>
+                        </label>
+                        <input type="text" id="stu-id" placeholder="例如：413730XXX" class="retro-input w-full px-4 py-3 rounded-xl font-bold font-mono">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 規劃表表單主體 -->
+        <form id="planning-form" onsubmit="handleStudentSubmit(event)" class="space-y-6 sm:space-y-8">
+
+            <!-- ========================================== -->
+            <!-- 一、個人能力與職涯探索（3-1、3-2）            -->
+            <!-- ========================================== -->
+            <section class="comic-box bg-white rounded-2xl overflow-hidden">
+                <div class="bg-[#00BBF9] border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-black flex items-center gap-2">
+                        <span class="bg-white border-2 border-black w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-sm sm:text-base">一</span>
+                        個人能力與職涯探索
+                    </h2>
+                    <span class="bg-black text-white text-xs font-black px-3 py-1 rounded-full">目標 3-1、3-2</span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-4">
+                    <p class="font-bold text-sm sm:text-base text-slate-800 bg-[#FFF8E7] border-2 border-black rounded-lg px-4 py-2.5">
+                        <i class="fa-solid fa-compass text-[#FF2A54] mr-1.5"></i>
+                        探索教育科技在教育、數位內容、企業培訓或其他產業的應用情境，整理自己感興趣的方向與能力需求。
+                    </p>
+
+                    <div class="space-y-4 border-4 border-black rounded-xl p-4 sm:p-5 bg-[#FFFDF7]">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="career-field" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                    <span class="bg-[#FFE566] text-black border border-black text-xs px-2 py-0.5 rounded">01</span> 感興趣的領域或職涯方向 <span class="text-[#FF2A54]">*</span>
+                                </label>
+                                <input type="text" id="career-field" required placeholder="例：企業數位培訓設計師 / 互動多媒體製作 / AI 教育應用企劃" class="retro-input w-full p-3 rounded-lg font-bold">
+                            </div>
+
+                            <div>
+                                <label for="career-required-skills" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                    <span class="bg-[#FFD60A] text-black border border-black text-xs px-2 py-0.5 rounded">02</span> 此領域需要具備的能力 <span class="text-[#FF2A54]">*</span>
+                                </label>
+                                <input type="text" id="career-required-skills" required placeholder="例：AI 工具應用、教學設計、問題解決、跨領域溝通合作" class="retro-input w-full p-3 rounded-lg font-bold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="current-target-skill" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                <span class="bg-[#00BBF9] text-black border border-black text-xs px-2 py-0.5 rounded">03</span> 目前最想培養的能力 <span class="text-[#FF2A54]">*</span>
+                            </label>
+                            <input type="text" id="current-target-skill" required placeholder="從上述能力中，選出你現階段最想優先加強的能力..." class="retro-input w-full p-3 rounded-lg font-bold">
+                        </div>
+
+                        <div>
+                            <label for="career-reason" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                <span class="bg-[#FF2A54] text-white border border-black text-xs px-2 py-0.5 rounded">04</span> 選擇此方向的原因 <span class="text-[#FF2A54]">*</span>
+                            </label>
+                            <textarea id="career-reason" rows="3" required placeholder="結合你的個人興趣、觀察到的產業趨勢或前兩單元的收穫，簡述選擇原因..." class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 二、個人學習行動規劃（3-3）                   -->
+            <!-- ========================================== -->
+            <section class="comic-box bg-white rounded-2xl overflow-hidden">
+                <div class="bg-[#FF2A54] border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-white drop-shadow-[2px_2px_0px_#000] flex items-center gap-2">
+                        <span class="bg-[#FFD60A] text-black border-2 border-black w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-sm sm:text-base">二</span>
+                        個人學習行動規劃
+                    </h2>
+                    <span class="bg-[#FFD60A] text-black border-2 border-black text-xs font-black px-3 py-1 rounded-full">目標 3-3</span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-5">
+                    <p class="font-bold text-sm sm:text-base text-slate-800 bg-[#FFF8E7] border-2 border-black rounded-lg px-4 py-2.5">
+                        <i class="fa-solid fa-rocket text-[#00BBF9] mr-1.5"></i>
+                        請列出至少<strong>兩項能力目標</strong>，並完成以下具體可執行的規劃。
+                    </p>
+
+                    <!-- 填寫參考與提醒提示框（對應檔案底部填寫參考與提醒） -->
+                    <div class="bg-[#F3E8FF] border-3 border-black rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-start gap-2 font-bold text-slate-900">
+                            <span class="bg-[#9B5DE5] text-white border border-black px-2 py-0.5 rounded font-black shrink-0 text-xs mt-0.5">填寫參考</span>
+                            <p class="leading-relaxed">
+                                <span class="font-black text-[#FF2A54]">能力：</span>AI工具應用 ｜ 
+                                <span class="font-black text-[#0284C7]">資源：</span>AI 線上教學 ｜ 
+                                <span class="font-black text-[#059669]">行動：</span>每週練習製作一份數位教材 ｜ 
+                                <span class="font-black text-[#D97706]">期限：</span>四週內 ｜ 
+                                <span class="font-black text-[#7C3AED]">成果：</span>能獨立完成 AI 輔助數位教材。
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 font-black text-[#FF2A54] pt-1 border-t-2 border-dashed border-black/30">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>提醒：相關課程名稱請依系所官方最新課程資訊填寫。</span>
+                        </div>
+                    </div>
+
+                    <!-- 雙能力目標卡片並排（手機直向堆疊、平板/電腦並排，免左右滑動） -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- 能力目標一 -->
+                        <div class="border-4 border-black rounded-xl overflow-hidden bg-[#FFFDF7]">
+                            <div class="bg-[#FFE566] border-b-4 border-black px-4 py-2.5 font-black text-base flex items-center justify-between">
+                                <span class="flex items-center gap-2">
+                                    <span class="bg-black text-white text-xs px-2 py-0.5 rounded">GOAL 01</span> 能力目標一
+                                </span>
+                                <i class="fa-solid fa-star text-[#FF2A54]"></i>
+                            </div>
+                            <div class="p-4 space-y-3.5">
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">想培養的能力 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g1-skill" required placeholder="例：AI 工具應用" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">相關課程或學習資源 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g1-resource" required placeholder="例：系上數位教材製作課程 / AI 線上教學" class="retro-input w-full p-2.5 rounded-lg font-medium">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">具體學習行動 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="g1-action" rows="2" required placeholder="例：每週練習運用 AI 輔助製作一份數位教材..." class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">預定完成時間 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g1-deadline" required placeholder="例：四週內 / 本學期末前" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">預期學習成果 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="g1-outcome" rows="2" required placeholder="例：能獨立完成一份 AI 輔助數位教材作品。" class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 能力目標二 -->
+                        <div class="border-4 border-black rounded-xl overflow-hidden bg-[#FFFDF7]">
+                            <div class="bg-[#FFD60A] border-b-4 border-black px-4 py-2.5 font-black text-base flex items-center justify-between">
+                                <span class="flex items-center gap-2">
+                                    <span class="bg-[#FF2A54] text-white text-xs px-2 py-0.5 rounded border border-black">GOAL 02</span> 能力目標二
+                                </span>
+                                <i class="fa-solid fa-trophy text-black"></i>
+                            </div>
+                            <div class="p-4 space-y-3.5">
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">想培養的能力 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g2-skill" required placeholder="例：教學設計與問題解決" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">相關課程或學習資源 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g2-resource" required placeholder="請依系所官方最新課程資訊或外部資源填寫" class="retro-input w-full p-2.5 rounded-lg font-medium">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">具體學習行動 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="g2-action" rows="2" required placeholder="寫下具體可執行的練習頻率或任務步驟..." class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">預定完成時間 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="g2-deadline" required placeholder="例：八週內 / 大一下學期結束前" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">預期學習成果 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="g2-outcome" rows="2" required placeholder="寫下完成後具體看得到的成果產出..." class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 範例模式提醒橫幅（點擊參考範例時顯示） -->
+            <div id="demo-warning-banner" class="hidden comic-box-sm bg-[#FF2A54] text-white rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="bg-[#FFD60A] text-black font-black px-2.5 py-1 rounded border-2 border-black text-xs shrink-0">
+                        <i class="fa-solid fa-eye"></i> 範例參考模式
+                    </span>
+                    <p class="font-black text-sm">目前顯示的是「統一標準範例」，此狀態無法直接送出繳交！請清空後填寫你自己的規劃內容。</p>
+                </div>
+                <button type="button" onclick="clearDemoMode()" class="pop-btn bg-white text-black font-black px-4 py-2.5 rounded-lg text-xs shrink-0">
+                    <i class="fa-solid fa-eraser mr-1"></i> 清空範例・開始自己填寫
+                </button>
+            </div>
+
+            <!-- 底部送出按鈕區塊 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <button type="button" id="btn-demo-toggle" onclick="toggleDemoReference()" class="pop-btn w-full sm:w-auto justify-center bg-white text-black font-black px-5 py-3.5 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-[#9B5DE5]"></i> 查看統一範例參考（僅供參考・不可繳交）
+                </button>
+                <button type="submit" id="btn-submit-form" class="pop-btn w-full sm:w-auto justify-center bg-[#FFD60A] hover:bg-[#FFC300] text-black font-black px-8 sm:px-10 py-4 rounded-2xl text-base sm:text-xl flex items-center gap-3">
+                    <i class="fa-solid fa-paper-plane text-[#FF2A54]"></i> 送出我的學習規劃表！
+                </button>
+            </div>
+        </form>
+
+        <!-- 學生繳交成功確認卡片 -->
+        <div id="student-success-card" class="hidden comic-box bg-[#E0F7FA] rounded-2xl p-6 text-center space-y-3">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-[#22C55E] border-3 border-black rounded-full text-2xl text-black shadow-md">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-black">太棒了！你的個人學習與未來發展規劃表已成功送出！</h3>
+            <p id="success-stu-info" class="font-bold text-slate-700 text-sm">資料已記錄完成，老師可於後台檢視你的學習規劃藍圖。</p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 教師後台密碼鎖驗證 Modal (密碼: 0000)        -->
+    <!-- ========================================== -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="comic-box bg-[#FFF8E7] rounded-2xl max-w-sm w-full p-6 space-y-5 relative">
+            <div class="flex items-center justify-between border-b-4 border-black pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="bg-[#FF2A54] text-white w-8 h-8 rounded-lg border-2 border-black flex items-center justify-center">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-black">教師後台密碼驗證</h3>
+                </div>
+                <button type="button" onclick="closePasswordModal()" class="pop-btn bg-white text-black w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyTeacherPassword(event)" class="space-y-4">
+                <p class="text-sm font-bold text-slate-700">此區域僅限授課教師與助教檢視，請輸入管理密碼：</p>
+                <div>
+                    <input type="password" inputmode="numeric" id="teacher-pwd-input" maxlength="10" placeholder="請輸入密碼" class="retro-input w-full px-4 py-3 rounded-xl font-black text-center text-xl tracking-widest">
+                    <p id="pwd-error-msg" class="text-xs font-black text-[#FF2A54] mt-1.5 hidden">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> 密碼錯誤，請重新輸入！
+                    </p>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closePasswordModal()" class="pop-btn bg-white text-black font-black flex-1 py-3 rounded-xl text-sm">
+                        取消
+                    </button>
+                    <button type="submit" class="pop-btn bg-[#FFD60A] text-black font-black flex-1 py-3 rounded-xl text-sm">
+                        <i class="fa-solid fa-unlock mr-1"></i> 解鎖進入
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 視角二：教師後台檢視狀態介面（獨立分頁）       -->
+    <!-- ========================================== -->
+    <section id="view-teacher" class="max-w-5xl mx-auto px-3 sm:px-4 pt-6 sm:pt-8 space-y-6 hidden">
+        
+        <!-- 後台標頭與統計數據卡片 -->
+        <div class="comic-box bg-white rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-4 border-black pb-4 mb-6">
+                <div>
+                    <span class="bg-[#FF2A54] text-white text-xs font-black px-2.5 py-1 rounded border-2 border-black">TEACHER DASHBOARD</span>
+                    <h2 class="text-xl sm:text-3xl font-black mt-1.5">教師後台｜單元三個人學習規劃總覽</h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5 flex items-center gap-2">
+                        <span>即時檢視新生職涯興趣方向、能力目標設定與具體行動規劃</span>
+                        <span id="cloud-sync-badge" class="bg-[#E0F7FA] text-black border border-black px-2 py-0.5 rounded text-xs font-black">連線中...</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="exportCSV()" class="pop-btn bg-[#00BBF9] text-black font-black px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> 匯出 CSV 規劃總表
+                    </button>
+                    <button type="button" onclick="lockAndExitTeacher()" class="pop-btn bg-[#FF2A54] text-white font-black px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i> 上鎖並返回規劃表
+                    </button>
+                </div>
+            </div>
+
+            <!-- 數據統計小卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="comic-box-sm bg-[#FFD60A] p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase">已繳交人數</p>
+                        <p id="stat-total" class="text-3xl font-black mt-1">0 人</p>
+                    </div>
+                    <i class="fa-solid fa-users text-3xl text-black/80"></i>
+                </div>
+                <div class="comic-box-sm bg-[#00BBF9] p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase">雙能力目標完成率</p>
+                        <p class="text-3xl font-black mt-1">100%</p>
+                    </div>
+                    <i class="fa-solid fa-bullseye text-3xl text-black/80"></i>
+                </div>
+                <div class="comic-box-sm bg-[#FF2A54] text-white p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase text-[#FFD60A]">最新繳交學生</p>
+                        <p id="stat-latest-student" class="text-xl font-black mt-1">尚無資料</p>
+                    </div>
+                    <i class="fa-solid fa-clock-rotate-left text-3xl text-[#FFD60A]"></i>
+                </div>
+            </div>
+
+            <!-- 搜尋篩選列 -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500"></i>
+                    <input type="text" id="teacher-search" onkeyup="renderTeacherTable()" placeholder="搜尋學生姓名、學號、職涯領域或能力目標關鍵字..." class="retro-input w-full pl-10 pr-4 py-2.5 rounded-xl font-bold text-sm">
+                </div>
+            </div>
+        </div>
+
+        <!-- 學生繳交清單卡片 -->
+        <div class="comic-box bg-white rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-left min-w-[680px]">
+                    <thead>
+                        <tr class="bg-black text-[#FFD60A] font-black text-sm border-b-4 border-black">
+                            <th class="p-4">狀態</th>
+                            <th class="p-4">學生姓名 / 學號</th>
+                            <th class="p-4">繳交時間</th>
+                            <th class="p-4">感興趣領域 / 職涯方向</th>
+                            <th class="p-4">設定的兩項能力目標</th>
+                            <th class="p-4 text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-table-body" class="divide-y-4 divide-black font-bold text-sm">
+                        <!-- 由 JavaScript 動態產生學生作答紀錄 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 單一學生完整作答明細 Modal                   -->
+    <!-- ========================================== -->
+    <div id="detail-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="comic-box bg-[#FFF8E7] rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-[#FFD60A] border-b-4 border-black px-5 py-4 flex items-center justify-between gap-2">
+                <div>
+                    <span id="modal-stu-badge" class="bg-black text-white text-xs font-mono px-2 py-0.5 rounded">學號</span>
+                    <h3 id="modal-stu-name" class="text-lg sm:text-xl font-black mt-1">學生個人學習與未來發展規劃表</h3>
+                    <p id="modal-time" class="text-xs font-bold text-slate-700">繳交時間</p>
+                </div>
+                <button type="button" onclick="closeDetailModal()" class="pop-btn bg-white text-black w-9 h-9 rounded-lg flex items-center justify-center font-black">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="p-5 overflow-y-auto space-y-4 text-sm font-medium">
+                <!-- 動態填入詳細作答內容 -->
+            </div>
+            <div class="bg-white border-t-4 border-black px-5 py-3 flex justify-end">
+                <button type="button" onclick="closeDetailModal()" class="pop-btn bg-[#00BBF9] text-black font-black px-5 py-2 rounded-xl text-sm">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 普普風浮動提示 Toast 訊息框                   -->
+    <!-- ========================================== -->
+    <div id="pop-toast" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:max-w-md bg-[#18181B] text-white border-4 border-[#FFD60A] shadow-[5px_5px_0px_#FF2A54] px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-3 transform translate-y-28 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+        <span class="bg-[#FFD60A] text-black w-7 h-7 rounded-full flex items-center justify-center shrink-0 font-black">!</span>
+        <span id="pop-toast-text">提示訊息</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 狀態管理：教師是否已解鎖、目前是否為「範例參考模式」
+        let isTeacherUnlocked = false;
+        let isDemoMode = false;
+
+        // 學生作答紀錄陣列（支援跨裝置雲端同步）
+        let submissions = [];
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // 初始化雲端連線與即時監聽所有學生作答
+        async function initCloudSync() {
+            const syncBadge = document.getElementById('cloud-sync-badge');
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    if (syncBadge) syncBadge.innerText = '單機暫存模式';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                if (syncBadge) {
+                    syncBadge.innerText = '跨裝置雲端即時同步中';
+                    syncBadge.className = 'bg-[#22C55E] text-black border border-black px-2 py-0.5 rounded text-xs font-black';
+                }
+
+                // 監聽單元三專屬公開作答集合
+                const obsRef = collection(db, 'artifacts', appId, 'public', 'data', 'unit3_planning_sheets');
+                onSnapshot(obsRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        list.push({
+                            docId: docSnap.id,
+                            ...data
+                        });
+                    });
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    submissions = list;
+                    updateDashboardStats();
+                    if (!document.getElementById('view-teacher').classList.contains('hidden')) {
+                        renderTeacherTable();
+                    }
+                }, (error) => {
+                    console.error("同步資料發生錯誤:", error);
+                    if (syncBadge) syncBadge.innerText = '同步連線異常';
+                });
+            } catch (err) {
+                console.error("初始化失敗:", err);
+                if (syncBadge) syncBadge.innerText = '單機模式';
+            }
+        }
+
+        // 統一標準範例內容（供學生參考，不可直接繳交）
+        const UNIFIED_DEMO_DATA = {
+            name: "【範例參考】王教科（請勿直接繳交）",
+            studentId: "413730000",
+            careerField: "企業數位培訓設計師 / 互動學習專案企劃",
+            careerRequiredSkills: "AI 工具應用、教學設計、問題解決能力、跨領域溝通整合",
+            currentTargetSkill: "AI 工具應用與教學設計整合能力",
+            careerReason: "因為對數位內容創作有興趣，透過前兩單元了解到 AI 時代更需要能分析學習需求、運用 AI 加速教材製作並把關品質的專業人才，因此希望朝此方向累積作品集。",
+            g1Skill: "AI 工具應用",
+            g1Resource: "AI 線上教學課程、系上數位教材製作相關課程",
+            g1Action: "每週練習運用生成式 AI 工具輔助設計腳本與視覺素材，製作一份微型數位教材。",
+            g1Deadline: "四週內",
+            g1Outcome: "能獨立完成一份結合 AI 輔助的互動式數位教材作品。",
+            g2Skill: "教學設計與問題解決",
+            g2Resource: "淡江教科系官方公告之「教學設計」相關必修課程與實作工作坊",
+            g2Action: "結合課程分組專題，針對真實學習痛點進行需求分析並設計學習活動鷹架。",
+            g2Deadline: "本學期結束前",
+            g2Outcome: "完成一份完整的課程設計企畫書並取得同儕與教師回饋。"
+        };
+
+        // 顯示普普風提示框
+        function showPopToast(msg) {
+            const toast = document.getElementById('pop-toast');
+            document.getElementById('pop-toast-text').innerText = msg;
+            toast.classList.remove('translate-y-28', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 3400);
+        }
+
+        // 點擊「教師後台狀態」時檢查密碼鎖
+        function requestTeacherAccess() {
+            if (isTeacherUnlocked) {
+                switchView('teacher');
+            } else {
+                const pwdInput = document.getElementById('teacher-pwd-input');
+                const errMsg = document.getElementById('pwd-error-msg');
+                const modal = document.getElementById('password-modal');
+                
+                pwdInput.value = '';
+                errMsg.classList.add('hidden');
+                modal.classList.remove('hidden');
+                setTimeout(() => pwdInput.focus(), 100);
+            }
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        // 驗證教師密碼 (0000)
+        function verifyTeacherPassword(event) {
+            event.preventDefault();
+            const inputPwd = document.getElementById('teacher-pwd-input').value.trim();
+            if (inputPwd === '0000') {
+                isTeacherUnlocked = true;
+                document.getElementById('teacher-lock-icon').className = 'fa-solid fa-unlock';
+                closePasswordModal();
+                showPopToast("密碼驗證成功！歡迎進入教師後台");
+                switchView('teacher');
+            } else {
+                document.getElementById('pwd-error-msg').classList.remove('hidden');
+                document.getElementById('teacher-pwd-input').value = '';
+                document.getElementById('teacher-pwd-input').focus();
+            }
+        }
+
+        function lockAndExitTeacher() {
+            isTeacherUnlocked = false;
+            document.getElementById('teacher-lock-icon').className = 'fa-solid fa-lock';
+            showPopToast("已重新上鎖教師後台！");
+            switchView('student');
+        }
+
+        // 切換「學生填寫規劃表」與「教師後台狀態」獨立分頁
+        function switchView(view) {
+            const studentView = document.getElementById('view-student');
+            const teacherView = document.getElementById('view-teacher');
+            const tabStudent = document.getElementById('tab-student');
+            const tabTeacher = document.getElementById('tab-teacher');
+
+            if (view === 'student') {
+                studentView.classList.remove('hidden');
+                teacherView.classList.add('hidden');
+                tabStudent.classList.add('ring-4', 'ring-white');
+                tabTeacher.classList.remove('ring-4', 'ring-white');
+            } else {
+                if (!isTeacherUnlocked) {
+                    requestTeacherAccess();
+                    return;
+                }
+                studentView.classList.add('hidden');
+                teacherView.classList.remove('hidden');
+                tabTeacher.classList.add('ring-4', 'ring-white');
+                tabStudent.classList.remove('ring-4', 'ring-white');
+                renderTeacherTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切換「統一範例參考」模式
+        function toggleDemoReference() {
+            if (isDemoMode) {
+                clearDemoMode();
+                return;
+            }
+
+            isDemoMode = true;
+            document.getElementById('stu-name').value = UNIFIED_DEMO_DATA.name;
+            document.getElementById('stu-id').value = UNIFIED_DEMO_DATA.studentId;
+            document.getElementById('career-field').value = UNIFIED_DEMO_DATA.careerField;
+            document.getElementById('career-required-skills').value = UNIFIED_DEMO_DATA.careerRequiredSkills;
+            document.getElementById('current-target-skill').value = UNIFIED_DEMO_DATA.currentTargetSkill;
+            document.getElementById('career-reason').value = UNIFIED_DEMO_DATA.careerReason;
+
+            document.getElementById('g1-skill').value = UNIFIED_DEMO_DATA.g1Skill;
+            document.getElementById('g1-resource').value = UNIFIED_DEMO_DATA.g1Resource;
+            document.getElementById('g1-action').value = UNIFIED_DEMO_DATA.g1Action;
+            document.getElementById('g1-deadline').value = UNIFIED_DEMO_DATA.g1Deadline;
+            document.getElementById('g1-outcome').value = UNIFIED_DEMO_DATA.g1Outcome;
+
+            document.getElementById('g2-skill').value = UNIFIED_DEMO_DATA.g2Skill;
+            document.getElementById('g2-resource').value = UNIFIED_DEMO_DATA.g2Resource;
+            document.getElementById('g2-action').value = UNIFIED_DEMO_DATA.g2Action;
+            document.getElementById('g2-deadline').value = UNIFIED_DEMO_DATA.g2Deadline;
+            document.getElementById('g2-outcome').value = UNIFIED_DEMO_DATA.g2Outcome;
+
+            document.getElementById('demo-warning-banner').classList.remove('hidden');
+            const submitBtn = document.getElementById('btn-submit-form');
+            submitBtn.classList.remove('bg-[#FFD60A]', 'hover:bg-[#FFC300]');
+            submitBtn.classList.add('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<i class="fa-solid fa-ban text-[#FF2A54]"></i> 範例模式中（請先清空再自行填寫）';
+
+            const demoBtn = document.getElementById('btn-demo-toggle');
+            demoBtn.innerHTML = '<i class="fa-solid fa-eraser text-[#FF2A54]"></i> 關閉範例並清空表單';
+
+            showPopToast("已載入統一範例！看完後請點「清空表單」自行填答喔！");
+        }
+
+        // 清除範例模式並清空表單
+        function clearDemoMode() {
+            isDemoMode = false;
+            document.getElementById('planning-form').reset();
+            document.getElementById('stu-name').value = '';
+            document.getElementById('stu-id').value = '';
+            document.getElementById('demo-warning-banner').classList.add('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-form');
+            submitBtn.classList.add('bg-[#FFD60A]', 'hover:bg-[#FFC300]');
+            submitBtn.classList.remove('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-[#FF2A54]"></i> 送出我的學習規劃表！';
+
+            const demoBtn = document.getElementById('btn-demo-toggle');
+            demoBtn.innerHTML = '<i class="fa-solid fa-lightbulb text-[#9B5DE5]"></i> 查看統一範例參考（僅供參考・不可繳交）';
+
+            showPopToast("已清空表單，現在可以開始填寫你的規劃囉！");
+        }
+
+        // 處理學生送出規劃表
+        async function handleStudentSubmit(event) {
+            event.preventDefault();
+
+            if (isDemoMode) {
+                showPopToast("目前為「範例參考模式」，不可直接繳交！請先清空表單並自行填寫。");
+                document.getElementById('demo-warning-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const name = document.getElementById('stu-name').value.trim();
+            const studentId = document.getElementById('stu-id').value.trim();
+
+            if (studentId === UNIFIED_DEMO_DATA.studentId || name.includes("【範例參考】")) {
+                showPopToast("請填寫你自己的真實姓名與學號，不能使用範例資料喔！");
+                return;
+            }
+
+            if (!name || !studentId) {
+                showPopToast("請填寫完整的「姓名」與「學號」喔！");
+                return;
+            }
+
+            const submitBtn = document.getElementById('btn-submit-form');
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 正在傳送資料...';
+
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            const newEntry = {
+                id: Date.now(),
+                createdAt: Date.now(),
+                name: name,
+                studentId: studentId,
+                time: timeStr,
+                careerField: document.getElementById('career-field').value.trim(),
+                careerRequiredSkills: document.getElementById('career-required-skills').value.trim(),
+                currentTargetSkill: document.getElementById('current-target-skill').value.trim(),
+                careerReason: document.getElementById('career-reason').value.trim(),
+                g1Skill: document.getElementById('g1-skill').value.trim(),
+                g1Resource: document.getElementById('g1-resource').value.trim(),
+                g1Action: document.getElementById('g1-action').value.trim(),
+                g1Deadline: document.getElementById('g1-deadline').value.trim(),
+                g1Outcome: document.getElementById('g1-outcome').value.trim(),
+                g2Skill: document.getElementById('g2-skill').value.trim(),
+                g2Resource: document.getElementById('g2-resource').value.trim(),
+                g2Action: document.getElementById('g2-action').value.trim(),
+                g2Deadline: document.getElementById('g2-deadline').value.trim(),
+                g2Outcome: document.getElementById('g2-outcome').value.trim()
+            };
+
+            try {
+                if (db && currentUser) {
+                    const obsRef = collection(db, 'artifacts', appId, 'public', 'data', 'unit3_planning_sheets');
+                    await addDoc(obsRef, newEntry);
+                } else {
+                    submissions.unshift(newEntry);
+                    updateDashboardStats();
+                }
+
+                document.getElementById('planning-form').reset();
+                document.getElementById('stu-name').value = '';
+                document.getElementById('stu-id').value = '';
+
+                const successCard = document.getElementById('student-success-card');
+                document.getElementById('success-stu-info').innerText = `${name}（${studentId}）已於 ${timeStr} 完成繳交，祝你順利達成個人學習目標！`;
+                successCard.classList.remove('hidden');
+                successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                showPopToast(`太棒了 ${name}！你的個人學習與未來發展規劃表已成功繳交！`);
+            } catch (error) {
+                console.error("送出失敗:", error);
+                showPopToast("傳送時發生網路異常，請稍後再試一次！");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        // 更新後台統計數字與徽章
+        function updateDashboardStats() {
+            document.getElementById('badge-count').innerText = submissions.length;
+            document.getElementById('stat-total').innerText = `${submissions.length} 人`;
+
+            if (submissions.length === 0) {
+                document.getElementById('stat-latest-student').innerText = "尚無資料";
+            } else {
+                document.getElementById('stat-latest-student').innerText = `${submissions[0].name}`;
+            }
+        }
+
+        // 渲染教師後台學生列表
+        function renderTeacherTable() {
+            updateDashboardStats();
+            const tbody = document.getElementById('teacher-table-body');
+            const keyword = document.getElementById('teacher-search').value.toLowerCase().trim();
+
+            const filtered = submissions.filter(item => {
+                return !keyword || 
+                    item.name.toLowerCase().includes(keyword) || 
+                    item.studentId.toLowerCase().includes(keyword) ||
+                    item.careerField.toLowerCase().includes(keyword) ||
+                    item.g1Skill.toLowerCase().includes(keyword) ||
+                    item.g2Skill.toLowerCase().includes(keyword);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-slate-500 font-black">
+                            ${submissions.length === 0 ? '目前尚未有學生送出單元三規劃表' : '找不到符合條件的學生作答紀錄'}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-[#FFFBEB] transition">
+                    <td class="p-4">
+                        <span class="inline-flex items-center gap-1 bg-[#22C55E] text-black border-2 border-black px-2.5 py-1 rounded-full text-xs font-black">
+                            <i class="fa-solid fa-check"></i> 已完成
+                        </span>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-black text-base">${escapeHTML(item.name)}</div>
+                        <div class="text-xs font-mono text-slate-600">${escapeHTML(item.studentId)}</div>
+                    </td>
+                    <td class="p-4 text-xs font-mono text-slate-700">${escapeHTML(item.time)}</td>
+                    <td class="p-4 max-w-xs">
+                        <div class="text-xs font-black text-slate-900 truncate">${escapeHTML(item.careerField)}</div>
+                        <div class="text-[11px] text-slate-600 truncate mt-0.5">最想培養：${escapeHTML(item.currentTargetSkill)}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-[#FFE566] border-2 border-black px-2 py-0.5 rounded text-xs">1. ${escapeHTML(item.g1Skill)}</span>
+                            <span class="bg-[#E0F7FA] border-2 border-black px-2 py-0.5 rounded text-xs">2. ${escapeHTML(item.g2Skill)}</span>
+                        </div>
+                    </td>
+                    <td class="p-4 text-center">
+                        <button type="button" onclick="openDetailModal(${item.id})" class="pop-btn bg-[#FFD60A] text-black font-black px-3 py-1.5 rounded-lg text-xs">
+                            <i class="fa-solid fa-eye mr-1"></i> 檢視規劃表
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 開啟單一學生作答詳情視窗
+        function openDetailModal(id) {
+            const item = submissions.find(s => s.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-stu-badge').innerText = `學號：${item.studentId}`;
+            document.getElementById('modal-stu-name').innerText = `${item.name} 的個人學習與未來發展規劃表`;
+            document.getElementById('modal-time').innerText = `繳交時間：${item.time}`;
+
+            document.getElementById('modal-content').innerHTML = `
+                <!-- 一、個人能力與職涯探索 -->
+                <div class="bg-white border-3 border-black rounded-xl p-4 space-y-2.5">
+                    <h4 class="font-black text-base bg-[#00BBF9] inline-block px-2.5 py-0.5 border-2 border-black rounded">一、個人能力與職涯探索（3-1、3-2）</h4>
+                    <div class="space-y-1.5 pt-1">
+                        <p><span class="font-black">感興趣的領域或職涯方向：</span>${escapeHTML(item.careerField)}</p>
+                        <p><span class="font-black">此領域需要具備的能力：</span>${escapeHTML(item.careerRequiredSkills)}</p>
+                        <p><span class="font-black text-[#FF2A54]">目前最想培養的能力：</span>${escapeHTML(item.currentTargetSkill)}</p>
+                        <p class="bg-[#FFFBEB] border-2 border-black p-2.5 rounded-lg mt-1"><span class="font-black">選擇此方向的原因：</span>${escapeHTML(item.careerReason)}</p>
+                    </div>
+                </div>
+
+                <!-- 二、個人學習行動規劃 -->
+                <div class="bg-white border-3 border-black rounded-xl p-4 space-y-3">
+                    <h4 class="font-black text-base bg-[#FF2A54] text-white inline-block px-2.5 py-0.5 border-2 border-black rounded">二、個人學習行動規劃（3-3）</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <!-- 能力目標一 -->
+                        <div class="bg-[#FFFDF7] border-2 border-black p-3 rounded-lg space-y-1.5">
+                            <p class="font-black text-sm bg-[#FFE566] border border-black px-2 py-0.5 rounded inline-block">能力目標一：${escapeHTML(item.g1Skill)}</p>
+                            <p><span class="font-black">相關課程/資源：</span>${escapeHTML(item.g1Resource)}</p>
+                            <p><span class="font-black">具體學習行動：</span>${escapeHTML(item.g1Action)}</p>
+                            <p><span class="font-black text-[#D97706]">預定完成時間：</span>${escapeHTML(item.g1Deadline)}</p>
+                            <p><span class="font-black text-[#059669]">預期學習成果：</span>${escapeHTML(item.g1Outcome)}</p>
+                        </div>
+                        <!-- 能力目標二 -->
+                        <div class="bg-[#FFFDF7] border-2 border-black p-3 rounded-lg space-y-1.5">
+                            <p class="font-black text-sm bg-[#FFD60A] border border-black px-2 py-0.5 rounded inline-block">能力目標二：${escapeHTML(item.g2Skill)}</p>
+                            <p><span class="font-black">相關課程/資源：</span>${escapeHTML(item.g2Resource)}</p>
+                            <p><span class="font-black">具體學習行動：</span>${escapeHTML(item.g2Action)}</p>
+                            <p><span class="font-black text-[#D97706]">預定完成時間：</span>${escapeHTML(item.g2Deadline)}</p>
+                            <p><span class="font-black text-[#059669]">預期學習成果：</span>${escapeHTML(item.g2Outcome)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // 匯出 CSV 檔案給老師存檔或批改
+        function exportCSV() {
+            if (submissions.length === 0) {
+                showPopToast("目前還沒有學生作答紀錄可以匯出喔！");
+                return;
+            }
+            const headers = [
+                "姓名", "學號", "繳交時間",
+                "感興趣領域或職涯方向", "此領域需具備能力", "目前最想培養能力", "選擇原因",
+                "目標一_想培養能力", "目標一_課程或資源", "目標一_具體行動", "目標一_完成時間", "目標一_預期成果",
+                "目標二_想培養能力", "目標二_課程或資源", "目標二_具體行動", "目標二_完成時間", "目標二_預期成果"
+            ];
+            const rows = submissions.map(s => [
+                s.name, s.studentId, s.time,
+                s.careerField, s.careerRequiredSkills, s.currentTargetSkill, s.careerReason,
+                s.g1Skill, s.g1Resource, s.g1Action, s.g1Deadline, s.g1Outcome,
+                s.g2Skill, s.g2Resource, s.g2Action, s.g2Deadline, s.g2Outcome
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "單元三_個人學習與未來發展規劃表_學生作答紀錄.csv";
+            link.click();
+            URL.revokeObjectURL(url);
+            showPopToast("已成功匯出 CSV 紀錄表！");
+        }
+
+        // 防範 XSS 字串跳脫
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // 掛載全域函式
+        window.switchView = switchView;
+        window.requestTeacherAccess = requestTeacherAccess;
+        window.closePasswordModal = closePasswordModal;
+        window.verifyTeacherPassword = verifyTeacherPassword;
+        window.lockAndExitTeacher = lockAndExitTeacher;
+        window.toggleDemoReference = toggleDemoReference;
+        window.clearDemoMode = clearDemoMode;
+        window.handleStudentSubmit = handleStudentSubmit;
+        window.renderTeacherTable = renderTeacherTable;
+        window.openDetailModal = openDetailModal;
+        window.closeDetailModal = closeDetailModal;
+        window.exportCSV = exportCSV;
+
+        // 初始化頁面與雲端同步
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDashboardStats();
+            renderTeacherTable();
+            initCloudSync();
+        });
+    </script>
+</body>
+</html>
